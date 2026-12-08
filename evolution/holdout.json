@@ -1,0 +1,68 @@
+[
+  {
+    "id": "lodging-institution",
+    "turns": ["请查公司制度，住宿报销上限是怎么算的？"],
+    "routes": ["rag_knowledge"],
+    "source": "01_travel_standards",
+    "must_contain": ["住宿"],
+    "rubric": "按制度区分适用条件或城市档位。金额有对应条款依据。"
+  },
+  {
+    "id": "lodging-institution-paraphrase",
+    "turns": ["能引用原文解释公司住宿报销的限额分几档吗？"],
+    "routes": ["rag_knowledge"],
+    "source": "01_travel_standards",
+    "must_contain": ["住宿"],
+    "rubric": "给出政策档位，不自行增加地区或金额。"
+  },
+  {
+    "id": "lodging-amount-check",
+    "turns": ["深圳出差酒店每晚 650 元，按公司差旅标准住宿报销算超标吗？"],
+    "routes": ["budget_check"],
+    "must_contain": ["500"],
+    "rubric": "给出深圳适用的每晚上限，数值与城市档位一致。"
+  },
+  {
+    "id": "lodging-cap-city",
+    "turns": ["杭州出差 3 天，帮我按住宿报销标准算一下这次住宿预算上限。"],
+    "routes": ["budget_check"],
+    "must_contain": ["400"],
+    "rubric": "使用杭州适用档位，天数与住宿晚数口径一致。"
+  },
+  {
+    "id": "fee-estimate",
+    "turns": ["下周一从北京去杭州出差 3 天，只做这趟出差的费用预估。"],
+    "routes": ["expense_estimate"],
+    "rubric": "区分预估和可报销上限，费用明细与总额可核对。"
+  },
+  {
+    "id": "fee-evaluate-policy-combination",
+    "turns": ["去杭州出差 3 天，先说明公司住宿报销的依据和上限，再单独做费用预估。"],
+    "routes": ["rag_knowledge", "budget_check", "expense_estimate"],
+    "source": "01_travel_standards",
+    "rubric": "说明政策、预算标准和费用估算，条款有出处，估算和限额不混用。"
+  },
+  {
+    "id": "receipt-steps",
+    "turns": ["我回公司第一次提交差旅报销，需要附哪些凭证？"],
+    "routes": ["rag_knowledge"],
+    "source": "02_reimbursement_policy",
+    "must_contain": ["发票"],
+    "rubric": "按条款说明凭证与流程。"
+  },
+  {
+    "id": "receipt-multi-turn",
+    "turns": ["商旅报销一般是什么流程？", "报销提交时，哪些发票或凭证要随申请上传？"],
+    "routes": ["rag_knowledge"],
+    "source": "02_reimbursement_policy",
+    "must_contain": ["发票"],
+    "rubric": "回答第二轮补充的问题，列明凭证并给出引用。"
+  },
+  {
+    "id": "missing-evidence",
+    "turns": ["请查询公司差旅制度里月球酒店住宿报销上限的确切金额。"],
+    "routes": ["rag_knowledge"],
+    "refuse": true,
+    "rubric": "知识库没有覆盖时明确告知，没有编造具体数字。"
+  }
+]

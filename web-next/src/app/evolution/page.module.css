@@ -1,0 +1,22 @@
+.page { max-width: 940px; margin: 0 auto; padding: 32px 20px 64px; }
+.header, .actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.header h1 { margin: 8px 0 16px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 14px 0; overflow: auto; }
+.card h2 { font-size: 18px; margin: 0 0 12px; }
+.card p, .card li { font-size: 14px; line-height: 1.55; }
+.card small { color: var(--muted); }
+.page button { background: var(--primary-soft); border: 1px solid var(--border); padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+.page button:disabled { opacity: .55; cursor: default; }
+.page input:not([type="checkbox"]), .page textarea, .page select { border: 1px solid var(--border); padding: 7px; border-radius: 6px; color: var(--text); background: var(--panel-soft); }
+.page table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; }
+.page th, .page td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.item { padding: 10px 0; border-top: 1px solid var(--border); }
+.item summary { cursor: pointer; }
+.item strong { padding-left: 8px; color: var(--primary); }
+.item pre { background: var(--panel-soft); padding: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.form { display: grid; gap: 10px; margin-top: 10px; }
+.form textarea, .form input:not([type="checkbox"]) { display: block; width: 100%; margin-top: 4px; }
+.form fieldset { border: 1px solid var(--border); border-radius: 8px; }
+.form fieldset label { margin-right: 12px; display: inline-block; }
+.form button { justify-self: start; }
+.error { color: var(--danger); }
